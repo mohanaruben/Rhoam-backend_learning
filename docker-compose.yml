@@ -1,0 +1,43 @@
+services:
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api_gateway
+    restart: unless-stopped
+    env_file:
+      - ./services/api-gateway/.env
+    ports:
+      - "4000:4000"
+    networks:
+      - backend
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    container_name: auth_service
+    restart: unless-stopped
+    env_file:
+      - ./services/auth-service/.env
+    ports:
+      - "4001:4001"
+    networks:
+      - backend
+
+  notification-service:
+    build:
+      context: ./services/notification-services
+      dockerfile: Dockerfile
+    container_name: notification_service
+    restart: unless-stopped
+    env_file:
+      - ./services/notification-services/.env
+    ports:
+      - "4002:4002"
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
